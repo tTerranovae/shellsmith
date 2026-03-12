@@ -1,8 +1,10 @@
 {
   "github": {
-    "command": "gh",
-    "args": ["mcp"],
-    "description": "GitHub — issues, PRs, repos, code search via GitHub CLI",
-    "requires": "gh auth login"
+    "command": "npx",
+    "args": ["-y", "@cyanheads/git-mcp-server"],
+    "env": {
+      "GITHUB_PERSONAL_ACCESS_TOKEN": "__GITHUB_PAT__"
+    },
+    "description": "GitHub — repos, issues, PRs, code search via git-mcp-server"
   }
 }

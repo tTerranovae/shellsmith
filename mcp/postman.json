@@ -1,0 +1,10 @@
+{
+  "postman": {
+    "command": "npx",
+    "args": ["-y", "@postman/postman-mcp-server", "--minimal"],
+    "env": {
+      "POSTMAN_API_KEY": "__POSTMAN_API_KEY__"
+    },
+    "description": "Postman — collections, environments, API testing"
+  }
+}

@@ -133,9 +133,9 @@ with open('$CLAUDE_CONFIG', 'r') as f:
 template = json.loads('''$resolved_json''')
 key = list(template.keys())[0]
 
-# Build clean server entry (command, args, env only)
+# Build clean server entry (command/args/env or url)
 entry = {}
-for field in ('command', 'args', 'env'):
+for field in ('command', 'args', 'env', 'url'):
     if field in template[key]:
         entry[field] = template[key][field]
 

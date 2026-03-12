@@ -30,7 +30,7 @@ bootstrap.sh           ← one-time script (Xcode CLI + Nix)
 shell/zshrc_block.zsh  ← shell config injected into ~/.zshrc
 nvim/                  ← Neovim config (symlinked to ~/.config/nvim)
 tmux/                  ← tmux config (symlinked to ~/.tmux.conf)
-mcp/                   ← MCP server templates (GitHub, Jira, Slack, Linear, Notion)
+mcp/                   ← MCP server templates (GitHub, Atlassian, Postman, Sentry, Slack, ...)
 ```
 
 **Install flow:** `bootstrap.sh` → `nix develop` → `just setup`
@@ -111,10 +111,12 @@ MCP (Model Context Protocol) lets Claude Code and Pi interact with external serv
 
 **Available servers:**
 
-| Server | Service | Auth required |
-|--------|---------|---------------|
-| `github` | Issues, PRs, repos, code search | `gh auth login` |
-| `jira` | Jira issues, Confluence pages | Atlassian API token |
+| Server | Service | Auth |
+|--------|---------|------|
+| `github` | Repos, issues, PRs, code search | GitHub PAT |
+| `atlassian` | Jira & Confluence | OAuth in browser (zero-config) |
+| `postman` | Collections, environments, API testing | Postman API key |
+| `sentry` | Error tracking, issues, performance | OAuth in browser (zero-config) |
 | `slack` | Channels, messages, threads | Slack bot token |
 | `linear` | Issues, projects, teams | Linear API key |
 | `notion` | Pages, databases, search | Notion API key |
@@ -127,15 +129,15 @@ nix develop --command just mcp
 
 # Direct — configure specific servers
 nix develop --command just mcp github
-nix develop --command just mcp github jira slack
+nix develop --command just mcp github atlassian sentry
 
 # Check what's configured
 just mcp-status
 ```
 
-GitHub is zero-config if you've already run `gh auth login` — it uses the GitHub CLI directly.
+Atlassian and Sentry are hosted MCP servers — they authenticate via OAuth in the browser, no tokens needed. For token-based services (GitHub, Postman, Slack, etc.), the setup prompts for credentials or reads them from environment variables.
 
-For token-based services (Jira, Slack, etc.), the setup will prompt for credentials or read them from environment variables. Templates are in `mcp/` — add your own by dropping a JSON file there.
+Templates are in `mcp/` — add your own by dropping a JSON file there.
 
 ### Pi (primary AI interface)
 

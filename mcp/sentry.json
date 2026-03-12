@@ -1,0 +1,6 @@
+{
+  "sentry": {
+    "url": "https://mcp.sentry.dev/mcp",
+    "description": "Sentry — error tracking, issues, performance monitoring (OAuth in browser)"
+  }
+}

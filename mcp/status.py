@@ -26,6 +26,9 @@ for name, srv in servers.items():
     if mode == "short":
         print(f"  ok: {name}")
     else:
-        cmd = srv.get("command", "?")
-        args = " ".join(srv.get("args", []))
-        print(f"  {name}: {cmd} {args}")
+        if "url" in srv:
+            print(f"  {name}: {srv['url']}")
+        else:
+            cmd = srv.get("command", "?")
+            args = " ".join(srv.get("args", []))
+            print(f"  {name}: {cmd} {args}")

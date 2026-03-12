@@ -1,0 +1,6 @@
+{
+  "atlassian": {
+    "url": "https://mcp.atlassian.com/v1/sse",
+    "description": "Atlassian — Jira & Confluence via hosted MCP (OAuth in browser)"
+  }
+}
